@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Deepakshi Sharma — Portfolio
+
+A modern, responsive personal portfolio built with **Next.js 15**, **TypeScript**, **Tailwind CSS 4**, and **Framer Motion**. Showcases my work as an AI Engineer & Full-Stack Developer.
+
+## Live Sections
+
+- **Home** — Animated hero with gradient text and call-to-action
+- **About** — Background, education (B.Tech in CS — AI & Data Science), and introduction
+- **Skills** — Animated progress bars for Python/AI/ML, RAG/LangChain, Voice AI/WebRTC, Backend, React/Next.js, Cloud, Databases, Docker/CI-CD
+- **Projects** — Featured work including RAG-Based Enterprise Knowledge Platform, AutoGenAI (Multi-Agent App Generator), and PDFMind (AI Knowledge System)
+- **Experience** — Professional timeline at sftwrs.ai as AI Research Engineer (Team Lead)
+- **Services** — AI & LLM Solutions, Voice AI Systems, Full-Stack Development, Backend & API Design, Cloud & DevOps, Automation Pipelines
+- **Contact** — Form powered by Formspree with validation and toast notifications
+
+## Tech Stack
+
+| Category | Technologies |
+|----------|-------------|
+| Framework | Next.js 15 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 |
+| Animations | Framer Motion |
+| Icons | Lucide React |
+| Fonts | Montserrat, Poppins, Playfair Display (Google Fonts via `next/font`) |
+| Contact Form | Formspree |
+
+## Features
+
+- Dark / Light mode toggle with full theme support
+- Fully responsive design (mobile menu with smooth transitions)
+- Smooth scroll navigation between sections
+- Animated skill bars, project cards, and section reveals
+- Contact form with client-side validation and success feedback
+- Clean, minimal aesthetic with glassmorphism effects
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Clone the repository
+git clone https://github.com/Ddeepakshi/Portfolio.git
+cd Portfolio
+
+# Install dependencies
+npm install
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+├── public/              # Static assets (SVGs, favicon)
+├── src/
+│   └── app/
+│       ├── layout.tsx   # Root layout with metadata & fonts
+│       ├── page.tsx     # Main portfolio page (all sections)
+│       ├── globals.css  # Tailwind imports & CSS variables
+│       └── favicon.ico
+├── next.config.ts
+├── tailwind.config.ts
+├── tsconfig.json
+└── package.json
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This project can be deployed on [Vercel](https://vercel.com), [Netlify](https://netlify.com), or any platform that supports Next.js.
 
-## Deploy on Vercel
+## Author
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Deepakshi Sharma**
+AI Engineer & Full-Stack Developer
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [GitHub](https://github.com/Ddeepakshi)
+- [LinkedIn](https://linkedin.com/in/deepakshi-sharma)
