@@ -372,7 +372,7 @@ export default function Home() {
     {
       id: "ai-engineer",
       title: "AI Engineer",
-      company: "sftwrs.ai",
+      company: "sftwtrs.ai",
       duration: "Feb 2025 – Present",
       location: "Gurugram, India",
       responsibilities: [

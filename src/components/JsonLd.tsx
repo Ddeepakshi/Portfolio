@@ -9,7 +9,7 @@ export function PersonJsonLd() {
     email: `mailto:${profile.email}`,
     telephone: profile.phone,
     jobTitle: profile.role,
-    worksFor: { "@type": "Organization", name: "sftwrs.ai" },
+    worksFor: { "@type": "Organization", name: "sftwtrs.ai" },
     address: {
       "@type": "PostalAddress",
       addressLocality: "Gurugram",
