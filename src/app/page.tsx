@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { motion, useAnimation, AnimatePresence } from "framer-motion";
 import {
@@ -11,23 +12,25 @@ import {
   X,
   Sun,
   Moon,
-  Instagram,
   Linkedin,
   Github,
   Send,
   CheckCircle2,
   Phone,
   MapPin,
-  Youtube,
-  Facebook,
   Code,
   Database,
   Shield,
   Layers,
   Server,
-  FileCode,
 } from "lucide-react";
 import { Montserrat, Poppins, Playfair_Display } from "next/font/google";
+import { profile, gmailComposeUrl } from "@/config/profile";
+
+const Hero3D = dynamic(() => import("@/components/Hero3D"), {
+  ssr: false,
+  loading: () => <div className="w-full h-full" aria-hidden />,
+});
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -261,75 +264,136 @@ export default function Home() {
 
   const projects: Project[] = [
     {
-      id: "rag-platform",
-      title: "RAG-Based Enterprise Knowledge Platform",
-      category: "AI Platform",
-      duration: "Jan 2025",
+      id: "voice-calling-assistant",
+      title: "AI Voice Calling Assistant",
+      category: "Flagship · Voice AI Platform",
+      duration: "2025",
       featured: true,
-      tags: ["Python", "Next.js", "Vertex AI", "Firebase", "GCP"],
-      link: "#",
+      tags: [
+        "Python",
+        "FastAPI",
+        "LiveKit",
+        "Twilio",
+        "Redis",
+        "Supabase",
+        "LangChain",
+      ],
+      // TODO: add real GitHub repo or live demo URL
       description: [
-        "Built production RAG system processing 50K+ PDF pages with 92% answer relevance and sub-2s query response time.",
-        "Developed full-stack app supporting 500+ concurrent users with real-time group chat and gamification features.",
-        "Implemented hybrid retrieval (dense + sparse) improving accuracy by 35% over baseline, increasing engagement by 156%.",
+        "Built a real-time AI voice calling system supporting inbound and outbound automation using a multi-agent architecture.",
+        "Developed a WhatsApp AI agent for conversational interactions across customer touchpoints.",
+        "Built a campaign system to manage large-scale calling workflows with concurrency and billing controls.",
+        "Implemented RAG for context-aware conversations grounded in customer knowledge bases.",
+        "Designed low-latency real-time communication using LiveKit; integrated Twilio + telephony APIs for scalable calling.",
+        "Impact: automated calling workflows end-to-end, significantly reduced manual effort, shipped a production-ready system.",
       ],
     },
     {
-      id: "autogen-ai",
-      title: "AutoGenAI – Multi-Agent App Generator",
-      category: "AI Agent System",
-      duration: "Dec 2024",
+      id: "ai-task-manager",
+      title: "AI Task Manager — Multi-Agent System",
+      category: "Multi-Agent · Voice + LangGraph",
+      duration: "2025",
       featured: true,
-      tags: ["Python", "AutoGen", "LangGraph", "Docker", "FastAPI"],
-      link: "#",
+      tags: ["LangGraph", "FastAPI", "Next.js", "Firebase"],
       description: [
-        "Engineered autonomous system with 4 specialized AI agents generating full-stack apps from prompts, reducing dev time from 40hrs to 4hrs (90% reduction).",
-        "Implemented automated validation pipeline achieving 95% code quality score and 100% test coverage.",
-        "Generated production-ready outputs with API docs, Docker configs, and CI/CD pipelines, validated across 25+ test apps with 88% first-run success rate.",
+        "Developed a multi-agent AI system to manage tasks via natural language and voice interaction.",
+        "Built specialized agents for task creation, tracking, and completion with hand-off via LangGraph workflows.",
+        "Integrated voice interaction for hands-free task management; enabled real-time updates and live task monitoring.",
+        "Impact: reduced manual task-management effort by ~40%.",
       ],
     },
     {
-      id: "pdfmind",
-      title: "PDFMind – AI Knowledge System",
-      category: "AI Application",
-      duration: "Nov 2024",
+      id: "chat-with-pdf",
+      title: "Chat with PDF — RAG System",
+      category: "RAG · Document Intelligence",
+      duration: "2024",
       featured: true,
-      tags: ["Python", "FastAPI", "React", "Supabase", "Gemini AI"],
-      link: "#",
+      tags: ["Python", "LangChain", "ChromaDB", "PyMuPDF"],
       description: [
-        "Developed QA system with unified knowledge base processing PDFs and web content, achieving 87% accuracy on multi-hop questions.",
-        "Built web scraping pipeline handling 1K+ URLs/day with real-time sync via Supabase (sub-200ms latency).",
+        "Built an end-to-end RAG-based document Q&A system with PDF parsing, chunking, embeddings, and retrieval.",
+        "Created an embedding pipeline backed by a vector database (ChromaDB) for context-aware answers.",
+        "Designed a full-stack interface for user interaction over uploaded documents.",
+        "Impact: improved document search and retrieval accuracy versus keyword baselines.",
+      ],
+    },
+    {
+      id: "audio-qa-automation",
+      title: "LLM Audio QA Automation",
+      category: "Speech + LLM · Pipeline Automation",
+      duration: "2024",
+      tags: ["Whisper", "LLM", "FastAPI"],
+      description: [
+        "Developed an AI system to process audio files and extract structured insights end-to-end.",
+        "Converted speech to text using Whisper ASR; applied LLMs for question–answer extraction.",
+        "Generated structured reports automatically from raw audio inputs.",
+        "Impact: automated previously manual audio-analysis workflows.",
+      ],
+    },
+    {
+      id: "conversational-ai-dialogflow",
+      title: "Conversational AI (Dialogflow CX)",
+      category: "Conversational AI · Multi-Agent",
+      duration: "2024",
+      tags: ["Dialogflow CX", "Gemini", "LLM"],
+      description: [
+        "Built a multi-agent conversational AI system with agents for chat, task assignment, and tracking.",
+        "Integrated RAG for memory and long-context grounding across conversations.",
+        "Created structured workflows for user engagement and intent routing.",
+      ],
+    },
+    {
+      id: "llm-cost-optimization",
+      title: "LLM Cost Optimization",
+      category: "LLMOps · Inference Efficiency",
+      duration: "2024",
+      tags: ["Prompt Engineering", "Model Routing", "LLMOps"],
+      description: [
+        "Optimized LLM performance and reduced inference cost across production workloads.",
+        "Applied prompt optimization, response caching, and model selection / routing.",
+        "Reduced token usage and latency on common request paths.",
+        "Impact: achieved ~50% cost reduction.",
+      ],
+    },
+    {
+      id: "sales-prediction",
+      title: "Sales Prediction Model",
+      category: "Classical ML · Forecasting",
+      duration: "2024",
+      tags: ["Python", "scikit-learn", "Pandas"],
+      description: [
+        "Built an ML model to predict store sales using historical data.",
+        "Performed data preprocessing and feature engineering on retail time-series data.",
+        "Applied ML algorithms for prediction and evaluated model performance against baselines.",
       ],
     },
   ];
 
   const experiences: Experience[] = [
     {
-      id: "sftwrs",
-      title: "AI Research Engineer (Team Lead)",
+      id: "ai-engineer",
+      title: "AI Engineer",
       company: "sftwrs.ai",
-      duration: "Feb 2025 - Present",
+      duration: "Feb 2025 – Present",
       location: "Gurugram, India",
       responsibilities: [
-        "Architected real-time voice AI assistant with sub-100ms latency using LiveKit WebRTC, handling 10K+ concurrent sessions with 99.7% uptime across GCP Cloud Run and AWS EC2.",
-        "Designed multi-turn conversational workflows in Dialogflow CX with dynamic intent routing, improving conversation success rate from 72% to 91% (26% increase).",
-        "Built conversation memory system using MongoDB and LangChain enabling contextual continuity across 50+ turn conversations with 95% context retention.",
-        "Led 3-engineer team developing AI HR interview automation platform, reducing recruiter screening time from 45min to 12min per candidate (73% reduction) across 500+ monthly interviews.",
-        "Engineered automated interview signal extraction pipeline using Whisper STT and GPT-4, achieving 88% accuracy vs human evaluators.",
-        "Deployed enterprise call center automation with intelligent routing and CRM integration, reducing operational costs by 60% while maintaining 4.2/5.0 customer satisfaction across 10K+ monthly calls.",
+        "Built real-time conversational AI systems for inbound and outbound voice automation.",
+        "Designed voice AI pipelines using LiveKit + Twilio with low-latency real-time communication.",
+        "Developed RAG-based systems for context-aware conversations grounded in customer knowledge bases.",
+        "Owned scalable backend systems handling concurrency, billing, and agent workflows.",
+        "Worked across cloud deployment on GCP and AWS for production AI services.",
       ],
     },
   ];
 
   const skills: Skill[] = [
-    { name: "Python / AI / ML", percentage: 95 },
-    { name: "RAG / LangChain", percentage: 90 },
-    { name: "Voice AI / WebRTC", percentage: 85 },
-    { name: "Backend (FastAPI/Django)", percentage: 90 },
-    { name: "React / Next.js", percentage: 80 },
-    { name: "Cloud (GCP/AWS)", percentage: 75 },
-    { name: "Databases (SQL/NoSQL)", percentage: 85 },
-    { name: "Docker / CI/CD", percentage: 70 },
+    { name: "Python / JavaScript / TypeScript", percentage: 95 },
+    { name: "LLM · RAG · NLP", percentage: 92 },
+    { name: "LangChain · LangGraph · AutoGen", percentage: 90 },
+    { name: "Voice AI · WebRTC · LiveKit · Twilio", percentage: 88 },
+    { name: "FastAPI · Backend Systems", percentage: 90 },
+    { name: "React · Next.js", percentage: 82 },
+    { name: "Vector DBs (Chroma · Pinecone) · Neo4j · Redis · Postgres", percentage: 85 },
+    { name: "GCP · AWS · Docker · CI/CD", percentage: 80 },
   ];
 
   useEffect(() => {
@@ -378,16 +442,14 @@ export default function Home() {
       className={`${montserrat.variable} ${poppins.variable} ${playfair.variable} font-sans ${mainBgClass} min-h-screen overflow-x-hidden relative transition-colors duration-300`}
     >
       {darkMode ? (
-        <div className="fixed inset-0 bg-black z-0">
+        <div className="fixed inset-0 bg-black z-0 pointer-events-none">
           <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900 via-black to-black"></div>
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=2071')] mix-blend-overlay opacity-10 bg-cover"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-black"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-black/80"></div>
         </div>
       ) : (
-        <div className="fixed inset-0 bg-white z-0">
+        <div className="fixed inset-0 bg-white z-0 pointer-events-none">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-200 via-white to-white"></div>
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=2071')] mix-blend-color-burn opacity-5 bg-cover"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/40 to-white/80"></div>
         </div>
       )}
 
@@ -486,7 +548,7 @@ export default function Home() {
               className={darkMode ? "text-pink-400" : "text-purple-600"}
             />
             <span className={`text-md ${gradientTextClass} font-medium`}>
-              deepakshis21@gmail.com
+              {profile.email}
             </span>
           </div>
 
@@ -580,12 +642,12 @@ export default function Home() {
                   className={darkMode ? "text-pink-400" : "text-purple-600"}
                 />
                 <span className={`text-sm ${gradientTextClass} font-medium`}>
-                  deepakshis21@gmail.com
+                  {profile.email}
                 </span>
               </div>
               <div className="flex space-x-4 pt-2">
                 <a
-                  href="https://www.linkedin.com/"
+                  href={profile.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${darkMode
@@ -596,29 +658,7 @@ export default function Home() {
                   <Linkedin size={18} />
                 </a>
                 <a
-                  href="https://www.youtube.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${darkMode
-                    ? "text-gray-400 hover:text-white"
-                    : "text-gray-600 hover:text-black"
-                    } cursor-pointer transition-colors`}
-                >
-                  <Youtube size={18} />
-                </a>
-                <a
-                  href="https://www.instagram.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${darkMode
-                    ? "text-gray-400 hover:text-white"
-                    : "text-gray-600 hover:text-black"
-                    } cursor-pointer transition-colors`}
-                >
-                  <Instagram size={18} />
-                </a>
-                <a
-                  href="https://github.com/"
+                  href={profile.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${darkMode
@@ -638,7 +678,13 @@ export default function Home() {
         ref={homeRef}
         className="relative z-10 pt-32 md:pt-40 pb-24 px-4 md:px-12 max-w-7xl mx-auto"
       >
-        <div className="flex flex-col md:space-y-24">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 hidden lg:block opacity-60"
+        >
+          <Hero3D />
+        </div>
+        <div className="relative flex flex-col md:space-y-24">
           <div className="flex items-center flex-col gap-24 md:gap-32">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -646,13 +692,26 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="space-y-6"
             >
+              <div className="flex flex-wrap items-center gap-2 mb-4">
+                <span
+                  className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full ${darkMode
+                    ? "bg-green-500/15 text-green-300 border border-green-500/30"
+                    : "bg-green-100 text-green-700 border border-green-200"
+                    }`}
+                  title="Open to opportunities"
+                >
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+                  </span>
+                  Open to roles · Available immediately
+                </span>
+              </div>
               <div
-                className={`inline-block px-4 py-1 rounded-full ${darkMode ? "bg-white/10" : "bg-black/5"
+                className={`inline-flex flex-wrap items-center gap-2 px-4 py-1 rounded-full ${darkMode ? "bg-white/10" : "bg-black/5"
                   } backdrop-blur-sm text-sm font-medium mb-6`}
               >
-                <span className={gradientTextClass}>
-                  AI Full-Stack Engineer
-                </span>
+                <span className={gradientTextClass}>{profile.role}</span>
               </div>
               <h1 className="text-5xl md:text-8xl font-semibold tracking-tighter">
                 <motion.span
@@ -694,7 +753,7 @@ export default function Home() {
                     exit={{ opacity: 0, y: -10 }}
                     className={`${gradientTextClass} absolute`}
                     style={{ fontWeight: 700 }}
-                    key="software"
+                    key="genai"
                     animate={{
                       opacity: [1, 0, 0, 1],
                     }}
@@ -712,7 +771,7 @@ export default function Home() {
                     exit={{ opacity: 0, y: -10 }}
                     className={`${gradientTextClass} absolute`}
                     style={{ fontWeight: 700 }}
-                    key="python"
+                    key="voice"
                     animate={{
                       opacity: [0, 1, 1, 0],
                     }}
@@ -736,6 +795,29 @@ export default function Home() {
               </h1>
             </motion.div>
 
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.1, duration: 0.6 }}
+              className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full"
+            >
+              {profile.highlights.map((h) => (
+                <div
+                  key={h.label}
+                  className={`${cardBgClass} rounded-2xl px-5 py-4`}
+                >
+                  <div
+                    className={`text-2xl md:text-3xl font-semibold ${gradientTextClass}`}
+                  >
+                    {h.value}
+                  </div>
+                  <div className={`text-sm ${subtextClass} mt-1`}>
+                    {h.label}
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between space-y-12 md:space-y-0 md:space-x-32">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
@@ -744,29 +826,57 @@ export default function Home() {
                 className="space-y-4"
               >
                 <h2 className="text-2xl md:text-4xl font-medium tracking-tight font-display">
-                  DISCOVER THE
+                  BUILDING SCALABLE
                   <br />
-                  PROFESSIONAL
+                  AI PRODUCTS WITH
                   <br />
-                  JOURNEY OF A
+                  LLMs, MULTI-AGENT
                   <br />
-                  <span className={gradientTextClass}>DEVELOPER.</span>
+                  SYSTEMS &amp;{" "}
+                  <span className={gradientTextClass}>VOICE AI.</span>
                 </h2>
 
-                <motion.button
-                  whileHover={{
-                    scale: 1.05,
-                    backgroundColor: darkMode
-                      ? "rgba(255,255,255,0.2)"
-                      : "rgba(0,0,0,0.1)",
-                  }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => scrollToSection(aboutRef)}
-                  className={`flex cursor-pointer items-center space-x-2 ${buttonClass} rounded-full px-5 py-2 text-md mt-6 transition-all`}
-                >
-                  <span>About me</span>
-                  <ArrowRight size={16} />
-                </motion.button>
+                <div className="flex flex-wrap gap-3 mt-6">
+                  <motion.a
+                    href={gmailComposeUrl(
+                      profile.email,
+                      "Opportunity for Deepakshi"
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className={`flex cursor-pointer items-center space-x-2 ${darkMode
+                      ? "bg-gradient-to-r from-pink-600 to-purple-600 text-white"
+                      : "bg-gradient-to-r from-indigo-600 to-purple-600 text-white"
+                      } rounded-full px-5 py-2 text-md transition-all shadow-lg`}
+                  >
+                    <Mail size={16} />
+                    <span>Hire Me</span>
+                  </motion.a>
+                  <motion.a
+                    href={profile.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className={`flex cursor-pointer items-center space-x-2 ${buttonClass} rounded-full px-5 py-2 text-md transition-all`}
+                  >
+                    <Linkedin size={16} />
+                    <span>LinkedIn</span>
+                  </motion.a>
+                  <motion.a
+                    href={profile.socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className={`flex cursor-pointer items-center space-x-2 ${buttonClass} rounded-full px-5 py-2 text-md transition-all`}
+                  >
+                    <Github size={16} />
+                    <span>GitHub</span>
+                  </motion.a>
+                </div>
               </motion.div>
 
               <motion.div
@@ -779,15 +889,15 @@ export default function Home() {
                   className={`text-lg ${subtextClass} space-y-4 max-w-md ml-auto`}
                 >
                   <p className="font-sans leading-relaxed">
-                    AI Engineer with 1 year building production LLM systems,
-                    voice AI platforms, and conversational AI. Reduced
-                    operational costs by 60% and development time by 90% through
-                    AI automation. Expert in Python, LiveKit, LangChain, RAG,
-                    and multi-cloud deployment (GCP, AWS).
+                    AI Engineer shipping production LLM systems, real-time
+                    voice AI (LiveKit · Twilio · WebRTC), and multi-agent
+                    architectures (LangGraph · AutoGen). Strong in RAG,
+                    FastAPI backends, and multi-cloud deployment on GCP and
+                    AWS.
                   </p>
                   <div className="flex space-x-4 mt-6 pt-4 border-t border-gray-800">
                     <a
-                      href="https://www.linkedin.com/"
+                      href={profile.socials.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`${darkMode
@@ -798,29 +908,7 @@ export default function Home() {
                       <Linkedin size={20} />
                     </a>
                     <a
-                      href="https://www.youtube.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`${darkMode
-                        ? "text-gray-400 hover:text-white"
-                        : "text-gray-600 hover:text-black"
-                        } cursor-pointer transition-colors`}
-                    >
-                      <Youtube size={20} />
-                    </a>
-                    <a
-                      href="https://www.instagram.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`${darkMode
-                        ? "text-gray-400 hover:text-white"
-                        : "text-gray-600 hover:text-black"
-                        } cursor-pointer transition-colors`}
-                    >
-                      <Instagram size={20} />
-                    </a>
-                    <a
-                      href="https://github.com/"
+                      href={profile.socials.github}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`${darkMode
@@ -906,18 +994,22 @@ export default function Home() {
             </div>
 
             <p className={`text-lg ${subtextClass} mb-6 leading-relaxed`}>
-              I am an AI Engineer passionate about building intelligent systems
-              that solve real-world problems. With expertise in Generative AI,
-              Voice AI, and Full-Stack Development, I strive to create scalable
-              and efficient solutions. My journey is driven by continuous
-              learning and innovation in the ever-evolving tech landscape.
+              I am an AI Engineer with hands-on experience building and
+              deploying real-world AI systems using LLMs, RAG pipelines, and
+              conversational AI. I specialize in scalable backend systems,
+              real-time voice AI, and multi-agent architectures.
+            </p>
+
+            <p className={`text-lg ${subtextClass} mb-6 leading-relaxed`}>
+              I have shipped production-grade systems involving voice
+              automation, document intelligence, and AI-powered workflows —
+              with a focus on low latency, cost-efficiency, and developer
+              ergonomics.
             </p>
 
             <p className={`text-lg ${subtextClass} leading-relaxed`}>
-              Any fool can write code that a computer can understand. Good
-              programmers write code that humans can understand. Sometimes it
-              pays to stay in bed on Monday, rather than spending the rest of
-              the week debugging Monday&apos;s code.
+              I enjoy solving real-world problems using AI and building systems
+              that improve efficiency and reduce manual effort.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
@@ -936,25 +1028,38 @@ export default function Home() {
                 <ArrowRight size={16} />
               </motion.button>
 
-              <motion.a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{
-                  scale: 1.05,
-                  backgroundColor: darkMode
-                    ? "rgba(255,255,255,0.2)"
-                    : "rgba(0,0,0,0.1)",
-                }}
-                whileTap={{ scale: 0.95 }}
-                className={`flex cursor-pointer items-center justify-center space-x-2 ${darkMode
-                  ? "bg-pink-600/20 text-pink-400 border border-pink-600/30"
-                  : "bg-purple-100 text-purple-700 border border-purple-200"
-                  } rounded-full px-5 py-2 text-md transition-all`}
-              >
-                <span>Download Resume</span>
-                <ArrowUpRight size={16} />
-              </motion.a>
+              {profile.resumeUrl ? (
+                <motion.a
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{
+                    scale: 1.05,
+                    backgroundColor: darkMode
+                      ? "rgba(255,255,255,0.2)"
+                      : "rgba(0,0,0,0.1)",
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`flex cursor-pointer items-center justify-center space-x-2 ${darkMode
+                    ? "bg-pink-600/20 text-pink-400 border border-pink-600/30"
+                    : "bg-purple-100 text-purple-700 border border-purple-200"
+                    } rounded-full px-5 py-2 text-md transition-all`}
+                >
+                  <span>Download Resume</span>
+                  <ArrowUpRight size={16} />
+                </motion.a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className={`inline-flex items-center justify-center space-x-2 ${darkMode
+                    ? "bg-gray-800/60 text-gray-400 border border-gray-700"
+                    : "bg-gray-100 text-gray-500 border border-gray-200"
+                    } rounded-full px-5 py-2 text-md cursor-not-allowed select-none`}
+                  title="Resume PDF coming soon"
+                >
+                  <span>Resume — coming soon</span>
+                </span>
+              )}
             </div>
           </motion.div>
 
@@ -971,11 +1076,11 @@ export default function Home() {
               <div className="space-y-4">
                 <div>
                   <p className={`font-medium ${subtextClass}`}>Email</p>
-                  <p className="text-lg">deepakshis21@gmail.com</p>
+                  <p className="text-lg">{profile.email}</p>
                 </div>
                 <div>
                   <p className={`font-medium ${subtextClass}`}>Location</p>
-                  <p className="text-lg">Gurugram, India</p>
+                  <p className="text-lg">{profile.location}</p>
                 </div>
                 <div>
                   <p className={`font-medium ${subtextClass}`}>Freelance</p>
@@ -1068,8 +1173,8 @@ export default function Home() {
               </h2>
             </div>
             <p className={`text-lg ${subtextClass} mt-4 md:mt-0 max-w-md`}>
-              Attitude is more important than the past, than education, than
-              money, than circumstances, than what people do or say.
+              The toolkit I use to ship Gen-AI products: LLMs, RAG, voice AI,
+              multi-agent orchestration, and the backend systems behind them.
             </p>
           </div>
         </motion.div>
@@ -1182,25 +1287,37 @@ export default function Home() {
             >
               <div className="flex flex-col md:flex-row justify-between items-start mb-6">
                 <div>
-                  <h3 className="text-2xl md:text-3xl font-semibold mb-2">
-                    {project.link ? (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`transition-colors ${darkMode
-                          ? "text-white hover:text-pink-400"
-                          : "text-black hover:text-purple-700"
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <h3 className="text-2xl md:text-3xl font-semibold">
+                      {project.link ? (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`transition-colors ${darkMode
+                            ? "text-white hover:text-pink-400"
+                            : "text-black hover:text-purple-700"
+                            }`}
+                        >
+                          {project.title}
+                        </a>
+                      ) : (
+                        <span className={darkMode ? "text-white" : "text-black"}>
+                          {project.title}
+                        </span>
+                      )}
+                    </h3>
+                    {project.featured && (
+                      <span
+                        className={`text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full ${darkMode
+                          ? "bg-pink-500/15 text-pink-300 border border-pink-500/30"
+                          : "bg-purple-100 text-purple-700 border border-purple-200"
                           }`}
                       >
-                        {project.title}
-                      </a>
-                    ) : (
-                      <span className={darkMode ? "text-white" : "text-black"}>
-                        {project.title}
+                        ★ Featured
                       </span>
                     )}
-                  </h3>
+                  </div>
                   <div className="flex flex-wrap gap-2 items-center">
                     <span
                       className={`text-sm ${darkMode ? "text-pink-400" : "text-purple-600"
@@ -1284,7 +1401,8 @@ export default function Home() {
               </h2>
             </div>
             <p className={`text-lg ${subtextClass} mt-4 md:mt-0 max-w-md`}>
-              AI Engineer with 1+ year of experience in building production LLM systems.
+              Currently working on multi-agent AI systems, voice AI with
+              real-time interaction, and advanced RAG pipelines.
             </p>
           </div>
         </motion.div>
@@ -1478,7 +1596,7 @@ export default function Home() {
                   <div>
                     <p className="font-medium">Email</p>
                     <p className={`text-md ${subtextClass}`}>
-                      deepakshis21@gmail.com
+                      {profile.email}
                     </p>
                   </div>
                 </div>
@@ -1495,7 +1613,7 @@ export default function Home() {
                   </div>
                   <div>
                     <p className="font-medium">Phone</p>
-                    <p className={`text-md ${subtextClass}`}>+91 8307603015</p>
+                    <p className={`text-md ${subtextClass}`}>{profile.phone}</p>
                   </div>
                 </div>
 
@@ -1512,7 +1630,7 @@ export default function Home() {
                   <div>
                     <p className="font-medium">Location</p>
                     <p className={`text-md ${subtextClass}`}>
-                      Gurugram, India
+                      {profile.location}
                     </p>
                   </div>
                 </div>
@@ -1522,7 +1640,7 @@ export default function Home() {
                 <p className="font-medium mb-4">Connect with me</p>
                 <div className="flex space-x-4">
                   <a
-                    href="https://www.linkedin.com/"
+                    href={profile.socials.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`${darkMode
@@ -1533,40 +1651,19 @@ export default function Home() {
                     <Linkedin size={18} />
                   </a>
                   <a
-                    href="https://www.youtube.com/"
+                    href={gmailComposeUrl(profile.email)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`${darkMode
                       ? "bg-gray-800 hover:bg-gray-700"
                       : "bg-gray-200 hover:bg-gray-300"
                       } p-3 rounded-full cursor-pointer transition-colors`}
+                    aria-label="Email via Gmail"
                   >
-                    <Youtube size={18} />
+                    <Mail size={18} />
                   </a>
                   <a
-                    href="https://www.instagram.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${darkMode
-                      ? "bg-gray-800 hover:bg-gray-700"
-                      : "bg-gray-200 hover:bg-gray-300"
-                      } p-3 rounded-full cursor-pointer transition-colors`}
-                  >
-                    <Instagram size={18} />
-                  </a>
-                  <a
-                    href="https://javascript:void(0)"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${darkMode
-                      ? "bg-gray-800 hover:bg-gray-700"
-                      : "bg-gray-200 hover:bg-gray-300"
-                      } p-3 rounded-full cursor-pointer transition-colors`}
-                  >
-                    <Facebook size={18} />
-                  </a>
-                  <a
-                    href="https://github.com/"
+                    href={profile.socials.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`${darkMode
@@ -1761,7 +1858,7 @@ export default function Home() {
               <span>
                 Designed and Developed 💛 by{" "}
                 <a
-                  href="https://www.linkedin.com/"
+                  href={profile.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:underline"
